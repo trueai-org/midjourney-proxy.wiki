@@ -1,1 +1,1 @@
-Welcome to the midjourney-proxy wiki!
+- 2FA 开启教程：<https://github.com/trueai-org/midjourney-proxy/wiki/2FAopen>
