@@ -1,3 +1,4 @@
 - 2FA 开启教程：[2FAopen](https://github.com/trueai-org/midjourney-proxy/wiki/2FAopen)
 - 速度模式匹配说明：[Speed mode doc](https://github.com/trueai-org/midjourney-proxy/wiki/Speed-mode-doc)
 - 数据库/Redis Docker Compose 脚本说明：[Docker Compose Doc](https://github.com/trueai-org/midjourney-proxy/wiki/Docker-Compose-Doc)
+- 容器互通参考脚本：[Docker Doc](https://github.com/trueai-org/midjourney-proxy/wiki/Docker-Doc)
