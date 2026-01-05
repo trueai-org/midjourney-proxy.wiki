@@ -1024,15 +1024,7 @@ mjopen-mysql:
   #   - "3306:3306"
 ```
 
-### 4. 使用防火墙
-
-```bash
-# 仅允许特定 IP 访问
-firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="允许的IP" port port="8086" protocol="tcp" accept'
-firewall-cmd --reload
-```
-
-### 5. 启用 HTTPS
+### 4. 启用 HTTPS
 
 ```bash
 # 使用 Nginx 反向代理
@@ -1114,3 +1106,74 @@ mjopen:
 | MySQL | 3306 | mysql://IP:3306 |
 | PostgreSQL | 5432 | postgresql://IP:5432 |
 | SQL Server | 1433 | sqlserver://IP:1433 |
+
+---
+
+## 数据库连接字符串汇总
+
+### Redis 连接字符串
+
+```
+mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen: 
+```
+
+**参数说明：**
+- `mjopen-redis` - 容器服务名
+- `6379` - Redis 端口
+- `password=123456` - Redis 密码
+- `defaultDatabase=1` - 默认数据库编号
+- `prefix=mjopen:` - 键前缀
+
+---
+
+### MySQL 连接字符串
+
+```
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;Charset=utf8mb4;SslMode=none;Min pool size=1
+```
+
+**参数说明：**
+- `Data Source=mjopen-mysql` - 服务器地址（容器名）
+- `Port=3306` - MySQL 端口
+- `User ID=root` - 用户名
+- `Password=123456` - 密码
+- `Initial Catalog=mjopen` - 数据库名
+- `Charset=utf8mb4` - 字符集
+- `SslMode=none` - 不使用 SSL
+- `Min pool size=1` - 最小连接池大小
+
+---
+
+### PostgreSQL 连接字符串
+
+```
+Host=mjopen-postgres;Port=5432;Username=mj;Password=123456;Database=mjopen;ArrayNullabilityMode=Always;Pooling=true;Minimum Pool Size=1
+```
+
+**参数说明：**
+- `Host=mjopen-postgres` - 服务器地址（容器名）
+- `Port=5432` - PostgreSQL 端口
+- `Username=mj` - 用户名
+- `Password=123456` - 密码
+- `Database=mjopen` - 数据库名
+- `ArrayNullabilityMode=Always` - 数组空值模式
+- `Pooling=true` - 启用连接池
+- `Minimum Pool Size=1` - 最小连接池大小
+
+---
+
+### SQL Server 连接字符串
+
+```
+Data Source=mjopen-sqlserver;User Id=sa;Password=YourStrong@Passw0rd;Initial Catalog=mjopen;Encrypt=True;TrustServerCertificate=True;Pooling=true;Min Pool Size=1
+```
+
+**参数说明：**
+- `Data Source=mjopen-sqlserver` - 服务器地址（容器名）
+- `User Id=sa` - 用户名（默认管理员）
+- `Password=YourStrong@Passw0rd` - 密码（必须强密码）
+- `Initial Catalog=mjopen` - 数据库名
+- `Encrypt=True` - 启用加密连接
+- `TrustServerCertificate=True` - 信任服务器证书
+- `Pooling=true` - 启用连接池
+- `Min Pool Size=1` - 最小连接池大小
