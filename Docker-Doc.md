@@ -10,7 +10,7 @@ docker run --name mjopen-redis --network mjopen-network --restart always -p 6379
 # Redis 连接字符串（配置容器互通或局域网IP）
 mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
 
-# 启动 MYSQL
+# 启动 MYSQL（<= 2G 内存无需配置 innodb 参数）
 docker run --name mjopen-mysql --network mjopen-network --restart always \
   -p 3306:3306 \
   -v /root/mjopen/mysql:/var/lib/mysql \
@@ -20,7 +20,7 @@ docker run --name mjopen-mysql --network mjopen-network --restart always \
   --innodb_buffer_pool_size=1G \
   --innodb_redo_log_capacity=512M
 
-# 启动 MariaDB
+# 启动 MariaDB（<= 2G 内存无需配置 innodb 参数）
 docker run --name mjopen-mariadb --network mjopen-network --restart always \
   -p 3306:3306 \
   -v /root/mjopen/mariadb:/var/lib/mysql \
