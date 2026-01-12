@@ -53,7 +53,7 @@ docker compose logs -f mjopen
 | **mjopen** | midjourney-proxy | 8086→8080 | 主程序 | ✅ |
 | **mjopen-redis** | redis:6.2.11 | 6379 | 缓存数据库 | ✅ |
 | **mjopen-mysql** | mysql:8.4 | 3306 | 关系数据库（默认） | ✅ |
-| **mjopen-mariadb** | mysql:11 | 3306 | 等价mysql（可选） | ❌ |
+| **mjopen-mariadb** | mariadb:11 | 3306 | 等价mysql（可选） | ❌ |
 | **mjopen-postgres** | postgres:18-alpine | 5432 | PostgreSQL（可选） | ❌ |
 | **mjopen-sqlserver** | mssql/server:2022 | 1433 | SQL Server（可选） | ❌ |
 
