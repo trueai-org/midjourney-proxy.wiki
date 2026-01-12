@@ -165,7 +165,7 @@ services:
 
   # MySQL 服务
   mjopen-mysql: 
-    image:  mysql:8.0
+    image:  mysql:8.4
     container_name: mjopen-mysql
     restart: always
     ports: 
@@ -177,6 +177,27 @@ services:
       TZ: Asia/Shanghai
     networks:
       - mjopen-network
+    command: >
+      --innodb_buffer_pool_size=1G
+      --innodb_redo_log_capacity=512M
+
+  # MariaDB 服务
+  mjopen-mariadb: 
+    image: mariadb:11
+    container_name: mjopen-mariadb
+    restart: always
+    ports: 
+      - "3306:3306"
+    volumes:
+      - /root/mjopen/mariadb:/var/lib/mysql
+    environment: 
+      MARIADB_ROOT_PASSWORD: "***"
+      TZ: Asia/Shanghai
+    networks:
+      - mjopen-network
+    command: >
+      --innodb_buffer_pool_size=1G
+      --innodb_log_file_size=256M
 
   # PostgreSQL 服务（可选，默认不启动）
   mjopen-postgres:  
