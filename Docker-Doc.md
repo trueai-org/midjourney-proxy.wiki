@@ -60,4 +60,16 @@ docker run --name mjopen -d --restart=always \
  -e TZ=Asia/Shanghai \
  -v /etc/localtime:/etc/localtime:ro \
  registry.cn-guangzhou.aliyuncs.com/trueai-org/midjourney-proxy
+
+# 数据库参数说明
+# Buffer Pool（数据库专用服务器）
+innodb_buffer_pool_size = 服务器内存 × 0.7
+
+# Log File Size (MariaDB)
+innodb_log_file_size = innodb_buffer_pool_size × 0.25
+
+# Redo Log Capacity (MySQL 8.4) 
+innodb_redo_log_capacity = innodb_log_file_size × 2
 ```
+
+
