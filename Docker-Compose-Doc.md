@@ -329,7 +329,7 @@ mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
 
 **连接字符串：**
 ```
-Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;Charset=utf8mb4;SslMode=none;Min pool size=1
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;Min pool size=1
 ```
 
 **启动命令：**
@@ -1128,7 +1128,7 @@ mjopen:
 | 数据库 | 连接字符串 |
 |--------|------------|
 | **Redis** | `mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen: ` |
-| **MySQL** | `Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;Charset=utf8mb4;SslMode=none;Min pool size=1` |
+| **MySQL** | `Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;Min pool size=1` |
 | **PostgreSQL** | `Host=mjopen-postgres;Port=5432;Username=mj;Password=123456;Database=mjopen;ArrayNullabilityMode=Always;Pooling=true;Minimum Pool Size=1` |
 | **SQL Server** | `Data Source=mjopen-sqlserver;User Id=sa;Password=Midjourney@123;Initial Catalog=mjopen;Encrypt=True;TrustServerCertificate=True;Pooling=true;Min Pool Size=1` |
 
@@ -1164,7 +1164,7 @@ mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
 ### MySQL 连接字符串
 
 ```
-Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;Charset=utf8mb4;SslMode=none;Min pool size=1
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;Min pool size=1
 ```
 
 **参数说明：**
@@ -1173,7 +1173,6 @@ Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=
 - `User ID=root` - 用户名
 - `Password=123456` - 密码
 - `Initial Catalog=mjopen` - 数据库名
-- `Charset=utf8mb4` - 字符集
 - `SslMode=none` - 不使用 SSL
 - `Min pool size=1` - 最小连接池大小
 
