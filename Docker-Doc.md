@@ -10,16 +10,28 @@ docker run --name mjopen-redis --network mjopen-network --restart always -p 6379
 # Redis 连接字符串（配置容器互通或局域网IP）
 mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
 
-# MySQL
+# 启动 MYSQL
 docker run --name mjopen-mysql --network mjopen-network --restart always \
   -p 3306:3306 \
   -v /root/mjopen/mysql:/var/lib/mysql \
-  -e MYSQL_ROOT_PASSWORD=123456 \
+  -e MYSQL_ROOT_PASSWORD=*** \
   -e TZ=Asia/Shanghai \
-  -d mysql:8.0
+  -d mysql:8.4 \
+  --innodb_buffer_pool_size=1G \
+  --innodb_redo_log_capacity=512M
 
-# MySQL 连接字符串（配置容器互通或局域网IP）
-Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;Charset=utf8mb4;SslMode=none;Min pool size=1
+# 启动 MariaDB
+docker run --name mjopen-mariadb --network mjopen-network --restart always \
+  -p 3306:3306 \
+  -v /root/mjopen/mariadb:/var/lib/mysql \
+  -e MARIADB_ROOT_PASSWORD=*** \
+  -e TZ=Asia/Shanghai \
+  -d mariadb:11 \
+  --innodb_buffer_pool_size=1G \
+  --innodb_log_file_size=256M
+
+# MYSQL/MariaDB 连接字符串（配置容器互通或局域网IP）
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=***;Initial Catalog=mjopen;Charset=utf8mb4;SslMode=none;Min pool size=1
 
 # PostgreSQL（可选）
 docker run -d \
