@@ -238,7 +238,7 @@ services:
 
   # SQL Server 服务（可选，默认不启动）
   mjopen-sqlserver:
-    image: mcr. microsoft.com/mssql/server:2022-latest
+    image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: mjopen-sqlserver
     restart: always
     ports:
