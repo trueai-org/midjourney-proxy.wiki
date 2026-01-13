@@ -34,12 +34,16 @@ docker run --name mjopen-mariadb --network mjopen-network --restart always \
 Data Source=mjopen-mysql;Port=3306;User ID=root;Password=***;Initial Catalog=mjopen;SslMode=none;Min pool size=1
 
 # PostgreSQL（可选）
+# 先删除之前失败的容器
+docker rm -f mjopen-postgres
+# 创建命名卷
+docker volume create mjopen-pgdata
 docker run -d \
   --name mjopen-postgres \
   --restart always \
   --network mjopen-network \
   -p 5432:5432 \
-  -v /root/mjopen/postgres:/var/lib/postgresql/data \
+  -v mjopen-pgdata:/var/lib/postgresql/data \
   -e POSTGRES_USER=mj \
   -e POSTGRES_PASSWORD=123456 \
   -e POSTGRES_DB=mjopen \
