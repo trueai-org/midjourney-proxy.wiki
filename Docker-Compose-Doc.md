@@ -215,12 +215,12 @@ services:
   # PostgreSQL 服务（可选，默认不启动）
   mjopen-postgres:  
     image: postgres:18-alpine
-    container_name:  mjopen-postgres
-    restart:  always
+    container_name: mjopen-postgres
+    restart: always
     ports:
       - "5432:5432"
     volumes: 
-      - /root/mjopen/postgres:/var/lib/postgresql/data
+      - mjopen-pgdata:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: mj
       POSTGRES_PASSWORD: 123456
@@ -282,6 +282,11 @@ services:
 networks:
   mjopen-network: 
     driver: bridge
+
+volumes:
+  mjopen-pgdata: 
+    driver: local
+
 EOF
 ```
 
