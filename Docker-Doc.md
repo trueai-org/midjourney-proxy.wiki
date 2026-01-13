@@ -44,7 +44,7 @@ docker run -d \
   -e POSTGRES_PASSWORD=123456 \
   -e POSTGRES_DB=mjopen \
   -e TZ=Asia/Shanghai \
-  postgres: 18-alpine \
+  postgres:18-alpine \
   postgres -c shared_buffers=1GB
 
 # PostgreSQL 连接字符串（配置容器互通或局域网IP）
