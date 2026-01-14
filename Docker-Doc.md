@@ -31,7 +31,7 @@ docker run --name mjopen-mariadb --network mjopen-network --restart always \
   --innodb_log_file_size=256M
 
 # MYSQL/MariaDB 连接字符串（配置容器互通或局域网IP）
-Data Source=mjopen-mysql;Port=3306;User ID=root;Password=***;Initial Catalog=mjopen;SslMode=none;Min pool size=1
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=***;Initial Catalog=mjopen;SslMode=none;AllowPublicKeyRetrieval=true;Min pool size=1
 
 # PostgreSQL（可选）
 # 先删除之前失败的容器
