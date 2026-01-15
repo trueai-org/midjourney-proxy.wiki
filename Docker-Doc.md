@@ -84,6 +84,8 @@ innodb_redo_log_capacity = innodb_log_file_size × 2
 
 ## PostgreSQL 生产环境必须配置的参数
 
+- 连接字符串参数：https://www.npgsql.org/doc/connection-string-parameters.html
+
 ### 核心必须参数
 
 | 参数 | 默认值 | 问题 | 建议值 |
