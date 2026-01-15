@@ -67,7 +67,7 @@ docker run --name mjopen -d --restart=always \
  registry.cn-guangzhou.aliyuncs.com/trueai-org/midjourney-proxy
 
 # 数据库参数说明
-# Buffer Pool（数据库专用服务器）
+# Buffer Pool（数据库专用服务器 0.7 ~ 0.75）
 innodb_buffer_pool_size = 服务器内存 × 0.7
 
 # Log File Size (MariaDB)
