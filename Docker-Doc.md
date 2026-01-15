@@ -65,8 +65,13 @@ docker run --name mjopen -d --restart=always \
  -e TZ=Asia/Shanghai \
  -v /etc/localtime:/etc/localtime:ro \
  registry.cn-guangzhou.aliyuncs.com/trueai-org/midjourney-proxy
+```
 
-# 数据库参数说明
+## MySQL 数据库参数说明
+
+- 连接字符串参数：https://mysqlconnector.net/connection-options/
+
+```bash
 # Buffer Pool（数据库专用服务器 0.7 ~ 0.75）
 innodb_buffer_pool_size = 服务器内存 × 0.7
 
