@@ -339,7 +339,7 @@ mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
 
 **连接字符串：**
 ```
-Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;Min pool size=1
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;AllowPublicKeyRetrieval=true;Min pool size=1;Default Command Timeout=120;Connection Timeout=30
 ```
 
 **启动命令：**
@@ -1138,7 +1138,7 @@ mjopen:
 | 数据库 | 连接字符串 |
 |--------|------------|
 | **Redis** | `mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen: ` |
-| **MySQL** | `Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;Min pool size=1` |
+| **MySQL** | `Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;AllowPublicKeyRetrieval=true;Min pool size=1;Default Command Timeout=120;Connection Timeout=30` |
 | **PostgreSQL** | `Host=mjopen-postgres;Port=5432;Username=mj;Password=123456;Database=mjopen;ArrayNullabilityMode=Always;Pooling=true;Minimum Pool Size=1` |
 | **SQL Server** | `Data Source=mjopen-sqlserver;User Id=sa;Password=Midjourney@123;Initial Catalog=mjopen;Encrypt=True;TrustServerCertificate=True;Pooling=true;Min Pool Size=1` |
 
@@ -1174,7 +1174,7 @@ mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
 ### MySQL 连接字符串
 
 ```
-Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;Min pool size=1
+Data Source=mjopen-mysql;Port=3306;User ID=root;Password=123456;Initial Catalog=mjopen;SslMode=none;AllowPublicKeyRetrieval=true;Min pool size=1;Default Command Timeout=120;Connection Timeout=30
 ```
 
 **参数说明：**
