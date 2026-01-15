@@ -5,7 +5,7 @@
 docker network create mjopen-network
 
 # 启动 Redis
-docker run --name mjopen-redis --network mjopen-network --restart always -p 6379:6379 -v /root/mjopen/redis:/data -d redis:6.2.11 redis-server --appendonly yes --requirepass "123456"
+docker run --name mjopen-redis --network mjopen-network --restart always -p 6379:6379 -v /root/mjopen/redis:/data -d redis:6.2 redis-server --appendonly yes --requirepass "123456"
 
 # Redis 连接字符串（配置容器互通或局域网IP）
 mjopen-redis:6379,password=123456,defaultDatabase=1,prefix=mjopen:
