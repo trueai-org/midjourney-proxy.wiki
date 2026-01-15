@@ -168,4 +168,7 @@ work_mem           = 内存 / 连接数 / 4
 maintenance_work_mem = 内存 × 5%（最大2GB）
 ```
 
+## SQLServer 参数说明
+
+- 连接字符串参数：https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlclient.sqlconnection.connectionstring
 
