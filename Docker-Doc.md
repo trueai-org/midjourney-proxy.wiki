@@ -36,14 +36,12 @@ Data Source=mjopen-mysql;Port=3306;User ID=root;Password=***;Initial Catalog=mjo
 # PostgreSQL（可选）
 # 先删除之前失败的容器
 docker rm -f mjopen-postgres
-# 创建命名卷
-docker volume create mjopen-pgdata
 docker run -d \
   --name mjopen-postgres \
   --restart always \
   --network mjopen-network \
   -p 5432:5432 \
-  -v mjopen-pgdata:/var/lib/postgresql/data \
+  -v /root/mjopen/postgresql:/var/lib/postgresql/18/docker \
   -e POSTGRES_USER=mj \
   -e POSTGRES_PASSWORD=123456 \
   -e POSTGRES_DB=mjopen \
@@ -117,7 +115,7 @@ docker run -d \
   -e POSTGRES_DB=benchmark_test \
   -p 5432:5432 \
   --shm-size=4g \
-  -v postgres_data:/var/lib/postgresql/data \
+  -v /root/mjopen/postgresql:/var/lib/postgresql/18/docker \
   postgres:18-alpine \
   postgres \
     -c shared_buffers=4GB \
