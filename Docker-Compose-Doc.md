@@ -220,7 +220,7 @@ services:
     ports:
       - "5432:5432"
     volumes: 
-      - mjopen-pgdata:/var/lib/postgresql/data
+      - /root/mjopen/postgresql:/var/lib/postgresql/18/docker
     environment:
       POSTGRES_USER: mj
       POSTGRES_PASSWORD: 123456
@@ -597,7 +597,7 @@ ports:
 | `/app/wwwroot/ephemeral-attachments` | `/root/mjopen/ephemeral-attachments` | 临时图片 |
 | `/data` | `/root/mjopen/redis` | Redis 数据 |
 | `/var/lib/mysql` | `/root/mjopen/mysql` | MySQL 数据 |
-| `/var/lib/postgresql/data` | `/root/mjopen/postgres` | PostgreSQL 数据 |
+| `/var/lib/postgresql/18/docker` | `/root/mjopen/postgresql` | PostgreSQL 数据 |
 | `/var/opt/mssql` | `/root/mjopen/sqlserver` | SQL Server 数据 |
 
 ---
@@ -1255,7 +1255,7 @@ docker run -d \
   -e POSTGRES_DB=benchmark_test \
   -p 5432:5432 \
   --shm-size=4g \
-  -v postgres_data:/var/lib/postgresql/data \
+  -v /root/mjopen/postgresql:/var/lib/postgresql/18/docker \
   postgres:18-alpine \
   postgres \
     -c shared_buffers=4GB \
